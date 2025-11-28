@@ -609,7 +609,7 @@
         html += `</div>`;
         html += `<div class="candidate-details">`;
         html += `<div class="score-display">Confidence: ${candidate.confidence}/5</div>`;
-        html += `<div class="gpt-reasoning">${candidate.reason.substring(0, 300)}...</div>`;
+          html += `<div class="gpt-reasoning">${candidate.reason}</div>`;
         html += `</div></div>`;
       });
       
@@ -632,7 +632,7 @@
           
           html += `<div class="gpt-analysis">`;
           html += `<h5>🤖 Why GPT Ranked This Candidate Higher:</h5>`;
-          html += `<p>${comp.gptReason.substring(0, 400)}...</p>`;
+            html += `<p>${comp.gptReason}</p>`;
           html += `</div>`;
           
           html += `<div class="ats-limitations">`;

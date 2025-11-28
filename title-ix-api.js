@@ -115,18 +115,59 @@ Return ONLY valid JSON:
   ]
 }
 
-CONFIDENCE SCALE:
-5 = Expert with 10+ years Title IX practice/teaching/publishing. Multiple publications OR taught this course OR landmark Title IX cases.
-4 = Direct Title IX expertise: published on Title IX OR taught Title IX course OR 5+ years Title IX as PRIMARY practice.
-3 = General legal background with some Title IX relevance but not primary focus.
-2 = Tangential connection, Title IX mentioned but not substantive.
-1 = Minimal to no Title IX experience.
+RULE ENFORCEMENT (MANDATORY):
+- Each candidate MUST have id, reason, confidence, and lawSchool.
+- Extract law school name from resume.
+- Provide COMPREHENSIVE reasoning with NO character limit including: ALL job titles/companies/dates, ALL publications with titles, ALL teaching experience, years of practice, notable cases/clients, certifications, bar admissions, awards, speaking engagements, professional roles - BE THOROUGH.
+- Teaching or academic experience alone does NOT imply topical expertise.
+- If resume lacks topic-relevant keywords (e.g., Cyber, Data, Privacy, Tax, Corporate, Environmental, Criminal, Trial), 
+  confidence MUST NOT exceed 3.
+- Exclude non-law candidates entirely.
+- Output ONLY JSON, no text or markdown.
 
-Rules:
-- Be THOROUGH in reasoning: include ALL jobs, publications, teaching experience, cases, years of practice.
-- Generic teaching experience does NOT equal Title IX expertise.
-- Only confidence 4-5 if direct Title IX work is explicit.
-- Output ONLY JSON.`;
+CONFIDENCE SCALE (STRICT - ENFORCE RIGOROUSLY):
+5 = EXTREMELY RARE. Reserved for nationally recognized experts with 10+ years direct practice/teaching/publishing in this EXACT field. Must have multiple publications OR landmark cases OR taught this exact course multiple times.
+   Examples: "25 years environmental litigation with Supreme Court cases" + "teaches land-use law" + "published environmental law articles"
+
+4 = DIRECT EXPERTISE REQUIRED. Candidate must have AT LEAST ONE of these in the EXACT topic area:
+   a) Published academic work (articles/books) specifically on this topic
+   b) Taught this specific course (not just general law teaching)
+   c) Practiced 5+ years with this topic as PRIMARY focus of their practice (not secondary duty)
+   Examples that QUALIFY for 4:
+   - "6 years environmental insurance coverage attorney" + "PFAS litigation expert"
+   - "DOI attorney advising on public lands law for 5+ years"
+   - "Taught Constitutional Law course at law school"
+   Examples that DO NOT QUALIFY for 4:
+   - "Corporate counsel who handled environmental compliance among other duties"
+   - "General litigator who had some environmental cases"
+   - "Teaches cybersecurity law" when searching for environmental law
+
+3 = TRANSFERABLE SKILLS. General legal background with some relevance but NO direct expertise:
+   - Topic appears in resume but not as primary focus
+   - Related field experience (e.g., "data privacy attorney" for cyber law course)
+   - Generic litigation experience with occasional topic involvement
+   - Compliance role where topic is ONE OF MANY duties
+   Examples: "Complex civil litigation including environmental compliance matters"
+
+2 = TANGENTIAL CONNECTION. Topic mentioned in passing or very weak correlation:
+   - Corporate role with topic as minor/secondary duty
+   - No publications, no teaching, no primary practice in topic
+   - Keyword appears but without substantive evidence
+   Examples: "General corporate counsel with some environmental compliance responsibilities"
+
+1 = MINIMAL TO NO RELATION. Almost no connection to topic area.
+
+CRITICAL ENFORCEMENT RULES:
+- Corporate compliance roles: Default to confidence 2-3 UNLESS environmental/topic work is explicitly stated as PRIMARY role
+- Teaching experience: Only boost confidence if teaching THIS SPECIFIC TOPIC (not just general law teaching)
+- Publications: Weight heavily - published work in topic area is strong signal for confidence 4+
+- Generic litigation: Default to confidence 3 unless topic is demonstrated as PRIMARY practice area
+- Secondary duties: If topic appears as "among other responsibilities" → confidence 2-3 maximum
+- Reduce confidence by 2 points if reasoning relies only on general teaching/practice without topic specialization
+- Do not include candidates whose only qualification is that they have taught law before
+- When in doubt between two confidence levels, choose the LOWER one
+
+Always ensure valid JSON and populate all fields for every record.`;
     
     // Process batches concurrently (same as production)
     const batchPromises = batches.map(async (batch, batchIdx) => {
